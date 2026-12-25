@@ -1,13 +1,11 @@
-if (document.body.classList.contains('portal-body') || document.body.classList.contains('display-body')) {
+if ((document.body.classList.contains('portal-body') || document.body.classList.contains('display-body')) && !document.querySelector('link[href$="portal.css"]')) {
   const portalStyles = document.createElement('link');
   portalStyles.rel = 'stylesheet'; portalStyles.href = 'portal.css'; document.head.appendChild(portalStyles);
   const eventStyles = document.createElement('link');
   eventStyles.rel = 'stylesheet'; eventStyles.href = 'event-controls.css'; document.head.appendChild(eventStyles);
 }
-const timerStyles = document.createElement('link');
-timerStyles.rel = 'stylesheet'; timerStyles.href = 'game-timer.css'; document.head.appendChild(timerStyles);
-const clashStyles = document.createElement('link');
-clashStyles.rel = 'stylesheet'; clashStyles.href = 'clash-assets.css'; document.head.appendChild(clashStyles);
+if (!document.querySelector('link[href$="game-timer.css"]')) { const timerStyles = document.createElement('link'); timerStyles.rel = 'stylesheet'; timerStyles.href = 'game-timer.css'; document.head.appendChild(timerStyles); }
+if (!document.querySelector('link[href$="clash-assets.css"]')) { const clashStyles = document.createElement('link'); clashStyles.rel = 'stylesheet'; clashStyles.href = 'clash-assets.css'; document.head.appendChild(clashStyles); }
 const notice = document.createElement('div');
 notice.className = 'unofficial-notice';
 notice.textContent = 'This material is unofficial and is not endorsed by Supercell.';
