@@ -6,6 +6,12 @@ if (document.body.classList.contains('portal-body') || document.body.classList.c
 }
 const timerStyles = document.createElement('link');
 timerStyles.rel = 'stylesheet'; timerStyles.href = 'game-timer.css'; document.head.appendChild(timerStyles);
+const clashStyles = document.createElement('link');
+clashStyles.rel = 'stylesheet'; clashStyles.href = 'clash-assets.css'; document.head.appendChild(clashStyles);
+const notice = document.createElement('div');
+notice.className = 'unofficial-notice';
+notice.textContent = 'This material is unofficial and is not endorsed by Supercell.';
+document.body.appendChild(notice);
 if (!window.location.pathname.endsWith('index.html') && !window.location.pathname.endsWith('/it-clash/')) {
   const backButton = document.createElement('button');
   backButton.className = 'back-button'; backButton.textContent = '← BACK';
