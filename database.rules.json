@@ -1,10 +1,12 @@
 {
   "rules": {
-    "games": {
-      "$gameId": {
-        ".read": true,
-        ".write": "auth != null"
-      }
-    }
+    "admins": { "$uid": { ".read": "auth != null && auth.uid === $uid", ".write": false } },
+    "games": { "$pin": {
+      "public": { ".read": "auth != null", ".write": "auth != null && root.child('admins').child(auth.uid).exists()",
+        "teams": { "$team": { ".write": "auth != null && (!data.exists() ? newData.child('uid').val() === auth.uid && newData.child('score').val() === 0 : data.child('uid').val() === auth.uid && newData.val() === data.val())" } },
+        "answers": { "$question": { "$team": { ".write": "auth != null && !data.exists() && newData.child('uid').val() === auth.uid && root.child('games').child($pin).child('public').child('teams').child($team).child('uid').val() === auth.uid && root.child('games').child($pin).child('public').child('activeQuestion').child('id').val() === $question && root.child('games').child($pin).child('public').child('activeQuestion').child('open').val() === true" } } }
+      },
+      "admin": { ".read": "auth != null && root.child('admins').child(auth.uid).exists()", ".write": "auth != null && root.child('admins').child(auth.uid).exists()" }
+    } }
   }
 }
